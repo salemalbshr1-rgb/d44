@@ -1,0 +1,692 @@
+Absolutely! 💻✨ Here’s a modern, visually stunning IT Services Company website—all in one HTML file, with embedded CSS & JavaScript.  
+- Includes: navbar, hero section with background, services, video section, team, gallery, testimonials, search & sort filters, contact form, and a polished footer.  
+- Responsive, accessible, beautiful!  
+- Images: Unsplash.  
+- Video: royalty-free tech demo.
+
+**Copy, save as `index.html`, and open in your browser!**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PearTech IT Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" />
+  <style>
+    :root {
+      --main: #6366f1;
+      --main-dark: #4f46e5;
+      --accent: #22d3ee;
+      --bg: #f1f5f9;
+      --text: #0f172a;
+      --white: #fff;
+      --header: #18181b;
+      --footer: #1e293b;
+      --muted: #64748b;
+      --radius: 16px;
+      --transition: 0.3s;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { text-decoration: none; color: inherit; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+    img { max-width: 100%; border-radius: var(--radius); }
+
+    /* Navbar */
+    .navbar {
+      background: var(--header);
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .navbar-logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--main);
+      letter-spacing: 2px;
+    }
+    .navbar-nav {
+      display: flex;
+      gap: 2rem;
+    }
+    .navbar-nav a {
+      color: var(--white); font-weight: 600;
+      transition: color var(--transition);
+      font-size: 1.05rem;
+    }
+    .navbar-nav a:hover {
+      color: var(--accent);
+    }
+    .nav-btn {
+      background: var(--main);
+      color: var(--white);
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background var(--transition);
+      cursor: pointer;
+      margin-left: 2rem;
+    }
+    .nav-btn:hover {
+      background: var(--main-dark);
+    }
+
+    /* Hero */
+      min-height: 46vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4rem 2rem 3rem 2rem;
+      background: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      position: relative;
+      color: var(--white);
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 6px 32px rgba(24,24,48,0.13);
+      overflow: hidden;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(24,24,48,0.58);
+      border-radius: inherit;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 38rem;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.16;
+    }
+    .hero p { font-size: 1.19rem; margin-bottom: 2rem;}
+    .hero .cta-btn {
+      background: var(--accent);
+      color: var(--header);
+      font-weight: 700;
+      padding: 1rem 2.2rem;
+      border: none;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition);
+      font-size: 1.11rem;
+      cursor: pointer;
+    }
+    .hero .cta-btn:hover {
+      background: var(--main);
+      color: var(--white);
+    }
+
+    /* Services + Filter/Search */
+    .section {
+      margin: 4rem auto;
+      padding: 0 2rem;
+      max-width: 1160px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--main-dark);
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-bottom: 2.6rem;
+    }
+    .service-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .service-controls input, .service-controls select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+
+    .services-list {
+      display: flex; flex-wrap: wrap;
+      gap: 2rem; justify-content: center;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: 0 2px 16px rgba(100,116,139,0.07);
+      width: 290px; max-width: 99vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.19s;
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translateY(-9px) scale(1.025);
+      box-shadow: 0 4px 25px rgba(99, 102, 241, 0.07);
+    }
+    .service-card img {
+      height: 72px;
+      margin-bottom: 1rem;
+      object-fit: contain;
+      background: #e0e7ef;
+      border-radius: 50%;
+      padding: 0.7rem;
+      border: 2px solid var(--accent);
+    }
+    .service-card h3 {
+      margin: 0.3rem 0 1rem 0;
+      color: var(--main);
+      font-size: 1.3rem;
+      font-family: inherit;
+    }
+    .service-card p {
+      font-size: 1.01rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 60px;
+      margin-bottom: 1rem;
+    }
+    .service-card .card-action {
+      background: var(--main);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .service-card .card-action:hover {
+      background: var(--main-dark);
+    }
+
+    /* Video section */
+    .video-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #e0e7ef 60%, var(--accent) 100%);
+      border-radius: var(--radius);
+      margin-bottom: 4rem;
+      gap: 2.5rem;
+      padding: 2.6rem 1rem;
+    }
+    .video-text {
+      max-width: 480px;
+    }
+    .video-text h2 {
+      color: var(--main-dark);
+      margin-bottom: 0.6rem;
+    }
+    .video-text p { color: var(--muted); }
+    .video-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+    .video-wrapper video {
+      border-radius: var(--radius);
+      max-width: 350px;
+      box-shadow: 0 4px 20px rgba(36,36,36,0.08);
+      background: #cbd5e1;
+    }
+
+
+    /* Team / Gallery */
+    .team-list {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    }
+    .team-member {
+      flex: 1 1 180px;
+      max-width: 220px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 16px rgba(100,116,139,0.05);
+      padding: 1.3rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .team-member img {
+      border-radius: 50%;
+      width: 85px; height: 85px; object-fit: cover;
+      margin-bottom: 0.7rem;
+      background: #f1f5f9;
+      border: 2px solid var(--main);
+    }
+    .team-member h4 { margin: 0.4rem 0 0.15rem 0; color: var(--main);}
+    .team-member span { font-size: 0.97rem; color: var(--muted);}
+    .team-member p { color: var(--muted); font-size: 0.9rem; margin-top: 0.8rem;}
+    
+    /* Testimonials */
+    .testimonials {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+    .testimonial-card {
+      max-width: 320px;
+      background: #fafafa;
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      box-shadow: 0 5px 20px rgba(33,71,97,0.08);
+      font-size: 1rem;
+      color: #1e293b;
+      text-align: left;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: "❝";
+      font-size: 2.5rem;
+      position: absolute; left: 16px; top: -16px; color: var(--main);
+    }
+    .testimonial-user {
+      display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem;
+    }
+    .testimonial-user img {
+      width: 32px; height: 32px; border-radius: 50%; background: #cbd5e1;
+    }
+    .testimonial-user span {
+      color: var(--main-dark); font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin: 1.2rem 0 3.2rem 0;
+    }
+    .gallery-grid img {
+      border-radius: var(--radius);
+      box-shadow: 0 2px 13px rgba(120,120,120,0.07);
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    /* Contact */
+    .contact-form-section {
+      background: #f3f4f6;
+      border-radius: var(--radius);
+      padding: 2.6rem 1rem;
+      max-width: 710px;
+      margin: 2rem auto;
+      box-shadow: 0 4px 18px rgba(81,87,139,0.09);
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 1.04rem;
+      font-family: inherit;
+      resize: vertical;
+      background: var(--white)
+    }
+    .contact-form button {
+      background: var(--main);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 1.08rem;
+      padding: 1rem 0;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.7rem;
+      transition: background var(--transition);
+    }
+    .contact-form button:hover {
+      background: var(--accent);
+      color: var(--header);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--footer);
+      color: var(--white);
+      padding: 1.6rem 0 1rem;
+      margin-top: 3rem;
+      border-radius: 24px 24px 0 0;
+      text-align: center;
+      font-size: 1.03rem;
+      letter-spacing: 0.02em;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .footer-links a { color: var(--accent); transition: color 0.25s; }
+    .footer-links a:hover { color: var(--main);}
+
+    /* Responsive */
+    @media (max-width: 740px) {
+      .navbar { flex-direction: column; align-items: flex-start; padding: 1.2rem 1rem;}
+      .navbar-nav { gap: 1.2rem; flex-wrap: wrap;}
+      .hero { padding: 2.7rem 1rem 2.3rem 1rem;}
+      .video-section { flex-direction: column; gap: 1.8rem;}
+      .team-list { gap: 1.1rem;}
+      .testimonials { gap: 1.1rem;}
+    }
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 1.6rem;}
+      .section-title { font-size: 1.3rem;}
+      .services-list { gap: 0.92rem;}
+      .footer-links { flex-direction: column; gap: 0.5rem;}
+      .contact-form-section { padding: 1.2rem 0.7rem;}
+      .service-card { width: 99%;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">PearTech</a>
+    <div class="navbar-nav">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-btn" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>IT Solutions That Power Your Business 🚀</h1>
+      <p>
+        Unlock your company’s potential with PearTech’s award-winning IT services:
+        top-tier security, seamless cloud, reliable support. Your growth, our mission.
+      </p>
+      <button class="cta-btn" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">
+        Explore Services
+      </button>
+    </div>
+  </header>
+
+  <!-- Services with filters -->
+  <section class="section" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="section-sub">
+      A wide range of secure and reliable IT services for businesses of every size.
+    </div>
+
+    <div class="service-controls">
+      <input type="text" id="serviceSearch" placeholder="Search services...">
+      <select id="serviceSort">
+        <option value="name-asc">Sort: Name (A-Z)</option>
+        <option value="name-desc">Sort: Name (Z-A)</option>
+        <option value="cat">Sort: Category</option>
+      </select>
+      <select id="serviceFilter">
+        <option value="all">All Categories</option>
+        <option value="cloud">Cloud</option>
+        <option value="security">Security</option>
+        <option value="support">Support</option>
+        <option value="webdev">Web Dev</option>
+      </select>
+    </div>
+    <div class="services-list" id="servicesList">
+      <!-- JS Populates -->
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="section video-section" id="about">
+    <div class="video-text">
+      <h2>See Us in Action</h2>
+      <p>
+        Discover how PearTech transforms IT for businesses. 
+        Watch this quick demo of our client success stories and innovative technology in action!
+      </p>
+    </div>
+    <div class="video-wrapper">
+      <video controls autoplay muted loop poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" width="350">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <h2 class="section-title">Meet Our Experts</h2>
+    <div class="team-list">
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=facearea&w=200&h=200" alt="Team member"/>
+        <h4>Alex Rivera</h4>
+        <span>Lead Security Engineer</span>
+        <p>Expert in data protection, compliance, and threat analysis. Ensuring your data stays safe, always.</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=facearea&w=200&h=200" alt="Team member"/>
+        <h4>Jamie Lee</h4>
+        <span>Cloud Specialist</span>
+        <p>Azure and AWS certified, Jamie architect scalable, cost-effective cloud solutions for all clients.</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=facearea&w=200&h=200" alt="Team member"/>
+        <h4>Sami Patel</h4>
+        <span>Support Manager</span>
+        <p>From onboarding to troubleshooting, Sami leads our 24/7 support team with care and excellence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery">
+    <h2 class="section-title">Gallery</h2>
+    <div class="section-sub">
+      A glimpse at our team, tech environment, and innovative projects in action.
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Office space"/>
+      <img src="https://images.unsplash.com/photo-1465101178521-c1a9136a2706?auto=format&fit=crop&w=400&q=80" alt="Server rack"/>
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Team meeting"/>
+      <img src="https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=400&q=80" alt="Cloud interface"/>
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="Working on laptop"/>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <h2 class="section-title">What Clients Say</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        "PearTech migrated our data to cloud with zero downtime! We sleep better knowing our business is secure."
+        <div class="testimonial-user">
+          <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=facearea&w=50&h=50" alt="Client"/>
+          <span>Amanda C.</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        "Fast response, friendly experts, and real solutions. Our go-to for IT issues, every single time."
+        <div class="testimonial-user">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=facearea&w=50&h=50" alt="Client"/>
+          <span>Jacob H.</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        "Website design is fantastic! PearTech helped us launch a secure and beautiful platform."
+        <div class="testimonial-user">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=facearea&w=50&h=50" alt="Client"/>
+          <span>Liz S.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form -->
+  <section class="section contact-form-section" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <form class="contact-form" id="contactForm" action="#" method="POST" autocomplete="off">
+      <input type="text" name="name" id="contact-name" placeholder="Your Name" required>
+      <input type="email" name="email" id="contact-email" placeholder="Your Email" required>
+      <textarea name="message" id="contact-message" rows="4" placeholder="Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div id="contactSuccess" style="display:none; color: var(--main); font-weight:600; margin-top:1rem;">
+      ✅ Message sent! We'll get in touch soon.
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      &copy; 2024 PearTech IT Services. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // --- SERVICES Data / Logic ---
+    const SERVICES = [
+      {
+        name: "Cloud Migration",
+        cat: "cloud",
+        desc: "Move your operations to the cloud with security and ease. AWS, Azure & more.",
+        img: "https://images.unsplash.com/photo-1465101178521-c1a9136a2706?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Cybersecurity",
+        cat: "security",
+        desc: "24/7 monitoring, threat detection, and compliance for robust protection.",
+        img: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "IT Help Desk",
+        cat: "support",
+        desc: "24/7 expert support for your hardware, software, and network needs.",
+        img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Web Development",
+        cat: "webdev",
+        desc: "From landing pages to complex portals. Built for speed, security, and beauty.",
+        img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Cloud Backups",
+        cat: "cloud",
+        desc: "End-to-end encrypted backups—disaster recovery, business continuity simplified.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Firewall Management",
+        cat: "security",
+        desc: "Next-gen firewall configuration, monitoring & response.",
+        img: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Network Setup",
+        cat: "support",
+        desc: "WiFi, LAN, VPN—fast, reliable network for your team and systems.",
+        img: "https://images.unsplash.com/photo-1465101178521-c1a9136a2706?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Maintenance Plans",
+        cat: "support",
+        desc: "Proactive device maintenance, updates, and error prevention.",
+        img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=80&q=80"
+      },
+      {
+        name: "Mobile App Dev",
+        cat: "webdev",
+        desc: "Design and build top-class apps for iOS & Android devices.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=80&q=80"
+      }
+    ];
+
+    function renderServices() {
+      let query = document.getElementById("serviceSearch").value.toLowerCase();
+      let filter = document.getElementById("serviceFilter").value;
+      let sort = document.getElementById("serviceSort").value;
+
+      let filtered = SERVICES.filter(srv => 
+        (srv.name.toLowerCase().includes(query) || 
+         srv.cat.toLowerCase().includes(query) || 
+         srv.desc.toLowerCase().includes(query)) &&
+        (filter === "all" || srv.cat === filter)
+      );
+      if (sort === "name-asc") filtered.sort((a,b) => a.name.localeCompare(b.name));
+      else if (sort === "name-desc") filtered.sort((a,b) => b.name.localeCompare(a.name));
+      else if (sort === "cat") filtered.sort((a,b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+
+      let html = filtered.map(srv =>
+        `<div class="service-card">
+          <img src="${srv.img}" alt="${srv.name}" loading="lazy" />
+          <h3>${srv.name}</h3>
+          <p>${srv.desc}</p>
+          <button class="card-action" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Enquire</button>
+        </div>`
+      ).join("");
+
+      document.getElementById("servicesList").innerHTML = html || `<div style="color:var(--main);text-align:center;width:100%;">No matching services found.</div>`;
+    }
+    document.getElementById("serviceSearch").addEventListener("input", renderServices);
+    document.getElementById("serviceSort").addEventListener("change", renderServices);
+    document.getElementById("serviceFilter").addEventListener("change", renderServices);
+    renderServices();
+
+    // --- Contact Form (Dummy, no PHP as in same file) ---
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("contactForm").reset();
+      document.getElementById("contactSuccess").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("contactSuccess").style.display = "none";
+      }, 4100);
+    });
+
+    // Smooth scroll (nav links)
+    document.querySelectorAll('.navbar-nav a').forEach(a => {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
+    .hero {
+    }
